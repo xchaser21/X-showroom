@@ -1,17 +1,34 @@
-# justry
+# X showroom
 
-A new Flutter project.
+**BY Xchaser**
 
-## Getting Started
+A Flutter car showroom app for Algeria featuring real car prices (**DA** and **centimes**), real photos from Wikimedia Commons, an interactive 3D perspective viewer, and **Free**, **Premium**, and **Showroom** account passes.
 
-This project is a starting point for a Flutter application.
+## Supported Platforms
+- Android (`.apk`)
+- Linux (`x64`)
+- Windows (`x64`)
+- macOS (unsigned `.app`)
+- iOS (unsigned `.ipa` — requires signing/TestFlight to install on device)
 
-A few resources to get you started if this is your first Flutter project:
+## Releases
+Automated multi-platform builds run via GitHub Actions ([release.yml](.github/workflows/release.yml)) when pushing a version tag (`v*`):
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+You can also trigger builds manually from the **Actions** tab → **Release All Platforms** → **Run workflow**.
+
+## Demo Accounts (Local)
+Password for all demo accounts: `password123`
+- **Free Pass**: `free@xshowroom.dz` (browse all cars, up to 5 favorites)
+- **Premium Pass**: `premium@xshowroom.dz` (interactive 3D viewer, unlimited favorites)
+- **Showroom Pass**: `showroom@xshowroom.dz` (dealer badge + publish new car listings)
+
+## Run Locally
+```bash
+flutter pub get
+flutter run
+```
