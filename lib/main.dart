@@ -9,7 +9,7 @@ import 'screens/auth_screen.dart';
 import 'widgets/car_3d_viewer.dart';
 import 'widgets/x_logo.dart';
 
-void main() => runApp(const XChaserApp());
+void main() => runApp(const XShowroomApp());
 
 class _AppScrollBehavior extends MaterialScrollBehavior {
   const _AppScrollBehavior();
@@ -24,14 +24,14 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
       };
 }
 
-class XChaserApp extends StatefulWidget {
-  const XChaserApp({super.key});
+class XShowroomApp extends StatefulWidget {
+  const XShowroomApp({super.key});
 
   @override
-  State<XChaserApp> createState() => _XChaserAppState();
+  State<XShowroomApp> createState() => _XShowroomAppState();
 }
 
-class _XChaserAppState extends State<XChaserApp> {
+class _XShowroomAppState extends State<XShowroomApp> {
   final AccountStore _accountStore = AccountStore();
 
   @override
@@ -44,7 +44,7 @@ class _XChaserAppState extends State<XChaserApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'xchaser — Algeria Cars',
+      title: 'X showroom',
       scrollBehavior: const _AppScrollBehavior(),
       theme: ThemeData.dark(useMaterial3: true).copyWith(
         scaffoldBackgroundColor: const Color(0xFF0A0A0F),
@@ -75,6 +75,7 @@ class _EntryScreenState extends State<EntryScreen>
   late final Animation<double> _logoFade;
   late final Animation<double> _revealWidth;
   late final Animation<double> _textFade;
+  late final Animation<double> _byFade;
   late final Animation<Offset> _textSlide;
   late final Animation<double> _glowFade;
 
@@ -84,23 +85,23 @@ class _EntryScreenState extends State<EntryScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2400),
+      duration: const Duration(milliseconds: 2600),
     );
 
     _logoDraw = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.0, 0.32, curve: Curves.easeOutCubic),
+      curve: const Interval(0.0, 0.30, curve: Curves.easeOutCubic),
     );
 
     _logoFade = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.0, 0.20, curve: Curves.easeOut),
+      curve: const Interval(0.0, 0.18, curve: Curves.easeOut),
     );
 
     _logoScale = Tween<double>(begin: 0.72, end: 1.0).animate(
       CurvedAnimation(
         parent: _controller,
-        curve: const Interval(0.0, 0.35, curve: Curves.easeOutBack),
+        curve: const Interval(0.0, 0.32, curve: Curves.easeOutBack),
       ),
     );
 
@@ -111,12 +112,17 @@ class _EntryScreenState extends State<EntryScreen>
 
     _revealWidth = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.42, 0.82, curve: Curves.easeInOutCubic),
+      curve: const Interval(0.38, 0.74, curve: Curves.easeInOutCubic),
     );
 
     _textFade = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.46, 0.84, curve: Curves.easeOut),
+      curve: const Interval(0.42, 0.78, curve: Curves.easeOut),
+    );
+
+    _byFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.68, 0.96, curve: Curves.easeOut),
     );
 
     _textSlide = Tween<Offset>(
@@ -202,8 +208,8 @@ class _EntryScreenState extends State<EntryScreen>
                       child: ScaleTransition(
                         scale: _logoScale,
                         child: SizedBox(
-                          width: 38,
-                          height: 38,
+                          width: 40,
+                          height: 40,
                           child: CustomPaint(
                             painter: XLogoPainter(progress: _logoDraw.value),
                           ),
@@ -219,16 +225,16 @@ class _EntryScreenState extends State<EntryScreen>
                           child: FadeTransition(
                             opacity: _textFade,
                             child: const Padding(
-                              padding: EdgeInsets.only(left: 2, bottom: 3),
+                              padding: EdgeInsets.only(left: 10, bottom: 2),
                               child: Text(
-                                'chaser',
+                                'showroom',
                                 maxLines: 1,
                                 softWrap: false,
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 44,
+                                  fontSize: 40,
                                   fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.5,
+                                  letterSpacing: 1.0,
                                   height: 1.0,
                                 ),
                               ),
@@ -240,6 +246,21 @@ class _EntryScreenState extends State<EntryScreen>
                   ],
                 );
               },
+            ),
+          ),
+          Positioned(
+            bottom: 42,
+            child: FadeTransition(
+              opacity: _byFade,
+              child: const Text(
+                'BY Xchaser',
+                style: TextStyle(
+                  color: Color(0xB3FFFFFF),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 3.2,
+                ),
+              ),
             ),
           ),
         ],
@@ -865,7 +886,7 @@ class _CarMenuScreenState extends State<CarMenuScreen> {
             backgroundColor: const Color(0xFF0A0A0F),
             surfaceTintColor: Colors.transparent,
             titleSpacing: 16,
-            title: const XChaserWordmark(
+            title: const XShowroomWordmark(
               logoSize: 22,
               fontSize: 22,
             ),

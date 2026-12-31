@@ -51,8 +51,8 @@ class XLogoPainter extends CustomPainter {
   }
 }
 
-class XChaserWordmark extends StatelessWidget {
-  const XChaserWordmark({
+class XShowroomWordmark extends StatelessWidget {
+  const XShowroomWordmark({
     super.key,
     this.logoSize = 22,
     this.fontSize = 24,
@@ -74,14 +74,14 @@ class XChaserWordmark extends StatelessWidget {
           child: const CustomPaint(painter: XLogoPainter(progress: 1.0)),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: 2),
+          padding: EdgeInsets.only(left: logoSize * 0.28, bottom: 2),
           child: Text(
-            'chaser',
+            'showroom',
             style: TextStyle(
               color: Colors.white,
               fontSize: fontSize,
               fontWeight: FontWeight.w700,
-              letterSpacing: 0.8,
+              letterSpacing: 0.6,
             ),
           ),
         ),

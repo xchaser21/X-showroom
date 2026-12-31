@@ -139,15 +139,15 @@ class _AuthScreenState extends State<AuthScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Center(
-                        child: XChaserWordmark(
-                          logoSize: 30,
-                          fontSize: 34,
+                        child: XShowroomWordmark(
+                          logoSize: 28,
+                          fontSize: 30,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         _isLogin
-                            ? 'Sign in to access Algeria’s car showroom'
+                            ? 'Sign in to access X showroom'
                             : 'Create your account and choose your pass',
                         textAlign: TextAlign.center,
                         style: TextStyle(
